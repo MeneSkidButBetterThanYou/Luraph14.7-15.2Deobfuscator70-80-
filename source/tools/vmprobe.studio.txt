@@ -1,0 +1,10 @@
+keys.math=abs,acos,asin,atan,atan2,ceil,clamp,cos,cosh,deg,e,exp,floor,fmod,frexp,huge,isfinite,isinf,isnan,ldexp,lerp,log,log10,map,max,min,modf,nan,noise,phi,pi,pow,rad,random,randomseed,round,sign,sin,sinh,sqrt,sqrt2,tan,tanh,tau
+keys.string=byte,char,find,format,gmatch,gsub,len,lower,match,pack,packsize,rep,reverse,split,sub,unpack,upper
+keys.table=clear,clone,concat,create,find,foreach,foreachi,freeze,getn,insert,isfrozen,maxn,move,pack,remove,sort,unpack
+keys.bit32=arshift,band,bnot,bor,btest,bxor,byteswap,countlz,countrz,extract,lrotate,lshift,replace,rrotate,rshift
+keys.buffer=copy,create,fill,fromstring,len,readbits,readf32,readf64,readi16,readi32,readi8,readstring,readu16,readu32,readu8,tostring,writebits,writef32,writef64,writei16,writei32,writei8,writestring,writeu16,writeu32,writeu8
+keys.vector=abs,angle,ceil,clamp,create,cross,dot,floor,lerp,magnitude,max,min,normalize,one,sign,zero
+keys.utf8=char,charpattern,codepoint,codes,graphemes,len,nfcnormalize,nfdnormalize,offset
+keys.coroutine=close,create,isyieldable,resume,running,status,wrap,yield
+keys.debug=dumpcodesize,dumpheap,dumprefs,getmemorycategory,info,loadmodule,profilebegin,profileend,resetmemorycategory,setmemorycategory,traceback,tracerefs
+keys.os=clock,date,difftime,time
