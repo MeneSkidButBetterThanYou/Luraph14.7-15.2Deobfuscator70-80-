@@ -76,11 +76,16 @@ interpreter into one file). Heuristic antivirus engines flag *that packaging sha
 by default — it's a **false positive**, not detection of real malware. Lots of legitimate packed
 Python tools get the same warning.
 
-**Verify it yourself — don't take my word for it:**
-- Upload the exe to [VirusTotal](https://www.virustotal.com) and read the actual detections (generic/heuristic names like `Wacatac`, `AIDetect`, `Convagent` = packer heuristics).
-- Run it with your **internet disconnected** — it works fully offline.
-- Watch it with **Wireshark** / a firewall — nothing leaves your PC during a lift.
-- **Read the source** in [`source/`](source/) — it's all here, and you can build the exe yourself (below).
+**Don't take my word for it — the proof is static, not "trust me":** a program's safety isn't shown
+by one clean scan or one quiet traffic capture (those can be fooled). It's shown by what every file
+*is* and by being able to rebuild it. So:
+- **Read the source** in [`source/`](source/) — nothing is minified or hidden.
+- **Rebuild the exe yourself** and compare (`python packaging151/build151.py --only app`) — the only
+  real proof a packed exe matches its source.
+
+**See [`SECURITY.md`](SECURITY.md)** for the full breakdown: what's inside the exe, what **each**
+binary in `bin/` is (and which ones the app doesn't even use), every place the code touches the
+network or runs code — file by file — and how the fake-Roblox sandbox works.
 
 ---
 
