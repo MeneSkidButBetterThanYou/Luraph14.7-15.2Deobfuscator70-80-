@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Deobfuscator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0f1117;--panel:#161a23;--panel2:#1c2130;--line:#262c3d;--txt:#e6e9f2;--mut:#8b93a7;--acc:#6d8cff;--acc2:#9b6dff;
+--ok:#3ecf8e;--warn:#f5b84a;--bad:#ff5d6c;--code:#0b0d13;font-size:14px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-rows:56px 1fr 28px;height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#141827,#121521)}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800}
+h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}h1 small{color:var(--mut);font-weight:400;margin-left:6px}
+.chips{display:flex;gap:6px;margin-left:8px}.chip{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
+.sp{flex:1}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:#3a4360;background:#222839}.btn.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;font-weight:600}
+.btn.pri:hover{filter:brightness(1.1)}.btn.sm{padding:4px 9px;font-size:12px;border-radius:6px}.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+main{display:grid;grid-template-columns:380px minmax(0,1fr);min-height:0;min-width:0}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+.drop{margin:14px;border:1.5px dashed #34405f;border-radius:12px;padding:20px 14px;text-align:center;transition:.15s;background:#131826}
+.drop.hot{border-color:var(--acc);background:#18203a}.drop b{display:block;font-size:15px;margin-bottom:4px}.drop p{margin:0 0 12px;color:var(--mut);font-size:12px}
+.drop .row{display:flex;gap:8px;justify-content:center}
+.pathrow{display:flex;gap:6px;margin:0 14px 10px}.pathrow input{flex:1}
+input,select,textarea{background:var(--code);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:7px 9px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.qhead{display:flex;align-items:center;padding:4px 14px 8px;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.queue{overflow:auto;flex:1;padding:0 10px 10px}
+.job{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;position:relative}
+.job.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.job .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:80px}
+.job .m{color:var(--mut);font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{position:absolute;right:10px;top:10px;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600}
+.s-queued{background:#2a3044;color:#aab3cc}.s-running{background:#22305e;color:#9fb4ff}.s-done{background:#163b2d;color:var(--ok)}
+.s-failed{background:#43202a;color:var(--bad)}.s-cancelled{background:#3b3320;color:var(--warn)}
+.bar{height:4px;border-radius:4px;background:#252b3c;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
+.bar.ind i{width:35%!important;animation:ind 1.3s infinite ease-in-out}@keyframes ind{0%{margin-left:-35%}100%{margin-left:100%}}
+.empty{color:var(--mut);text-align:center;padding:30px 10px;font-size:13px}
+section{display:flex;flex-direction:column;min-height:0;min-width:0}
+.tabs{display:flex;gap:2px;padding:10px 16px 0;border-bottom:1px solid var(--line);align-items:flex-end}
+.tab{padding:8px 14px;border:0;background:none;color:var(--mut);border-bottom:2px solid transparent}.tab.on{color:var(--txt);border-color:var(--acc)}
+.tabs .sp{flex:1}.tabs .acts{display:flex;gap:6px;padding-bottom:6px}
+.pane{flex:1;min-height:0;overflow:auto;padding:16px;display:none}.pane.on{display:block}
+.title{display:flex;align-items:center;gap:10px;margin-bottom:14px}.title h2{margin:0;font-size:18px}.title .mut{color:var(--mut);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}.card .k{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.card .v{font-size:22px;font-weight:650;margin-top:4px}.good{color:var(--ok)}.badc{color:var(--bad)}.warnc{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:12px}
+tr.best td{background:#16203a}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:#2a3044;color:#c4cbe0;margin:1px 2px 1px 0}
+pre{margin:0;font:12.5px/1.5 "Cascadia Code",Consolas,"JetBrains Mono",monospace}
+#log{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all;min-height:100%}
+.l-err{color:var(--bad)}.l-ok{color:var(--ok)}.l-hd{color:#b9a2ff;font-weight:700}.l-cmd{color:#7d8bb0}.l-ad{color:var(--warn)}
+.codebox{display:flex;flex-direction:column;height:100%}.codetools{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.code{flex:1;min-width:0;min-height:0;overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;display:flex}
+.gut{color:#4a5371;text-align:right;padding:12px 10px 12px 12px;user-select:none;border-right:1px solid #1a1f2c}
+.src{padding:12px 14px;white-space:pre;flex:1;min-width:max-content}
+.k1{color:#c792ea}.k2{color:#ecc48d}.k3{color:#7fdbca}.k4{color:#637777;font-style:italic}.k5{color:#f78c6c}.k6{color:#82aaff}
+mark{background:#5a4a12;color:inherit}
+.hint{color:var(--mut);font-size:12px;line-height:1.6}
+.modal{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:9}.modal.on{display:grid}
+.dlg{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(760px,92vw);max-height:90vh;overflow:auto;padding:20px}
+.dlg h3{margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut)}
+.grid .full{grid-column:1/3}.seg{display:flex;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{flex:1;border:0;background:none;padding:6px;border-radius:6px;color:var(--mut)}.seg button.on{background:var(--panel2);color:var(--txt);box-shadow:0 0 0 1px var(--line)}
+.dlg .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+footer{border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 14px;color:var(--mut);font-size:12px;background:var(--panel)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}
+.welcome{max-width:720px;margin:30px auto;color:var(--mut);line-height:1.7}.welcome h2{color:var(--txt)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.steps div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.steps b{color:var(--txt);display:block;margin-bottom:4px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a3146;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+</style></head><body>
+<div class="app">
+<header>
+  <div class="logo">D</div><h1>Deobfuscator<small id="ver"></small></h1>
+  <div class="chips"><span class="chip">Luraph v15</span><span class="chip">Luraph v14</span><span class="chip">IronBrew</span><span class="chip">Generic</span><span class="chip" id="modechip">Adaptive</span></div>
+  <div class="sp"></div>
+  <button class="btn" onclick="openFolder()">📂 Output folder</button>
+  <button class="btn" onclick="showSettings()">⚙ Settings</button>
+</header>
+<main>
+<aside>
+  <div class="drop" id="drop">
+    <b>Drop obfuscated scripts here</b><p>.lua · .luau · .txt — several at once is fine</p>
+    <div class="row"><button class="btn pri" onclick="fileIn.click()">Browse files</button><button class="btn" onclick="showPaste()">Paste script</button></div>
+    <input type="file" id="fileIn" multiple style="display:none">
+  </div>
+  <div class="pathrow"><input id="pathIn" placeholder="…or paste a file path and press Enter"><button class="btn" onclick="addPath()">Add</button></div>
+  <div class="qhead">Queue <span class="sp"></span><button class="btn sm danger" onclick="stopAll()">Stop all</button>&nbsp;<button class="btn sm" onclick="clearDone()">Clear finished</button></div>
+  <div class="queue" id="queue"></div>
+</aside>
+<section>
+  <div class="tabs">
+    <button class="tab on" data-t="ov">Overview</button><button class="tab" data-t="code">Result</button><button class="tab" data-t="log">Live log</button>
+    <div class="sp"></div><div class="acts" id="acts"></div>
+  </div>
+  <div class="pane on" id="p-ov"></div>
+  <div class="pane" id="p-code"><div class="codebox"><div class="codetools">
+    <input id="find" placeholder="Find in result…" style="width:280px"><span class="hint" id="findinfo"></span><span class="sp" style="flex:1"></span>
+    <button class="btn sm" onclick="copyCode()">Copy</button><button class="btn sm" onclick="dl('result')">Download</button></div>
+    <div class="code" id="codewrap"><pre class="gut" id="gut"></pre><pre class="src" id="src"></pre></div></div></div>
+  <div class="pane" id="p-log"><pre id="log"></pre></div>
+</section>
+</main>
+<footer><span><span class="dot" id="dot"></span><span id="conn">Engine ready</span></span><span id="foot2"></span><span class="sp" style="flex:1"></span><span id="outdir"></span></footer>
+</div>
+
+<div class="modal" id="mPaste"><div class="dlg"><h3>Paste obfuscated script</h3>
+  <input id="pasteName" value="pasted.lua" style="width:100%;margin-bottom:10px">
+  <textarea id="pasteText" style="width:100%;height:340px;font-family:Consolas,monospace;font-size:12px" placeholder="Paste the whole script…"></textarea>
+  <div class="foot"><button class="btn" onclick="hide('mPaste')">Cancel</button><button class="btn pri" onclick="doPaste()">Deobfuscate</button></div></div></div>
+
+<div class="modal" id="mSet"><div class="dlg"><h3>Settings</h3><div class="grid">
+  <label class="full">Mode<div class="seg" id="segMode">
+    <button data-v="auto">Adaptive (auto-fix &amp; retry)</button><button data-v="single">Single run</button><button data-v="trace">Behaviour trace only (fast)</button><button data-v="dump">Dump only (step 1)</button><button data-v="lift">Lift from dump (step 2)</button></div></label>
+  <label>Max attempts per file<input type="number" id="s_max_attempts" min="1" max="20"></label>
+  <label>Time limit per file (minutes)<input type="number" id="s_time_limit_min" min="5" max="1440"></label>
+  <label>Devirtualization budget (seconds)<input type="number" id="s_devirt_budget" min="60" max="3600"></label>
+  <label>Files at the same time (≈2 GB RAM each)<input type="number" id="s_parallel" min="1" max="4"></label>
+  <label>Obfuscator<select id="s_obfuscator"><option value="">Auto-detect</option><option value="luraph_v15">Luraph v15</option>
+    <option value="luraph_v14">Luraph v14</option><option value="ironbrew1">IronBrew</option><option value="generic">Generic</option></select></label>
+  <label>Executor name (identifyexecutor)<input id="s_executor" placeholder="Wave"></label>
+  <label class="full">Output folder<input id="s_output_dir"></label>
+  <label class="full">TextBox input text (exercises key-check branches)<input id="s_input_text" placeholder="optional"></label>
+  <label class="full" style="flex-direction:row;align-items:center;gap:8px;color:var(--txt)"><input type="checkbox" id="s_keep_work"> Keep every attempt's intermediate files (for debugging)</label>
+</div>
+<p class="hint">Adaptive mode reads each run's log and output. If it sees path explosion, a devirt timeout, unlifted blocks, state-machine functions, compile errors, crashes or runtime stalls, it retries with the matching fix and keeps the best result.<br><b>Dump only</b> runs the script offline and saves its dump (<code>name.protos.json</code> + <code>name.dump-state.json</code>) in the output folder; <b>Lift from dump</b> lifts that saved dump to <code>name.deobf.luau</code> without tracing again (no dump there: it traces and lifts in one run).</p>
+<div class="foot"><button class="btn" onclick="hide('mSet')">Cancel</button><button class="btn pri" onclick="saveSettings()">Save</button></div></div></div>
+
+<script>
+const $=s=>document.querySelector(s);let S={jobs:[],settings:{}},sel=null,logOff={},logs={},codeFor=null,codeText='';
+const api=(p,b)=>fetch(p,b===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmtT=s=>s==null?'':s<60?Math.round(s)+'s':s<3600?Math.floor(s/60)+'m '+String(Math.round(s%60)).padStart(2,'0')+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m';
+const fmtB=b=>b>1e6?(b/1e6).toFixed(1)+' MB':b>1e3?(b/1e3).toFixed(0)+' KB':b+' B';
+function hide(id){$('#'+id).classList.remove('on')}
+function showPaste(){$('#mPaste').classList.add('on');$('#pasteText').focus()}
+async function doPaste(){const t=$('#pasteText').value;if(!t.trim())return;const r=await api('/api/paste',{name:$('#pasteName').value,text:t});hide('mPaste');$('#pasteText').value='';if(r.id)sel=r.id;refresh()}
+async function upload(files){for(const f of files){const r=await fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f}).then(r=>r.json());if(r.id&&!sel)sel=r.id}refresh()}
+async function addPath(){const p=$('#pathIn').value;if(!p.trim())return;const r=await api('/api/addpath',{path:p});if(r.error)alert(r.error);else{$('#pathIn').value='';sel=r.id;refresh()}}
+$('#pathIn').addEventListener('keydown',e=>{if(e.key==='Enter')addPath()});
+$('#fileIn').addEventListener('change',e=>{upload([...e.target.files]);e.target.value=''});
+const drop=$('#drop');['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hot')}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();if(ev==='drop'||e.target===drop)drop.classList.remove('hot')}));
+document.addEventListener('drop',e=>{drop.classList.remove('hot');if(e.dataTransfer.files.length)upload([...e.dataTransfer.files])});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));if(t==='code')loadCode();if(t==='log')renderLog(true)}
+function stopAll(){api('/api/stop',{}).then(refresh)}
+function clearDone(){api('/api/remove',{}).then(refresh)}
+function openFolder(id){api('/api/open',{id:id||0,what:'folder'})}
+function dl(kind){if(sel)location.href='/api/file?id='+sel+'&kind='+kind}
+function job(){return S.jobs.find(j=>j.id===sel)}
+function showSettings(){const s=S.settings;for(const k in s){const el=$('#s_'+k);if(!el)continue;if(el.type==='checkbox')el.checked=!!s[k];else el.value=s[k]??''}
+  document.querySelectorAll('#segMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===s.mode));$('#mSet').classList.add('on')}
+document.querySelectorAll('#segMode button').forEach(b=>b.onclick=()=>document.querySelectorAll('#segMode button').forEach(x=>x.classList.toggle('on',x===b)));
+async function saveSettings(){const o={mode:document.querySelector('#segMode .on')?.dataset.v||'auto'};document.querySelectorAll('[id^=s_]').forEach(el=>o[el.id.slice(2)]=el.type==='checkbox'?el.checked:el.value);await api('/api/settings',o);hide('mSet');refresh()}
+function statusLine(j){if(j.status==='running')return (j.max_attempts?'Attempt '+j.attempt+'/'+j.max_attempts+' · ':'')+(j.phase||'starting')+' · '+fmtT(j.elapsed);
+  if(j.status==='done'&&j.summary&&!j.metrics)return j.summary+' · '+fmtT(j.elapsed);
+  if(j.status==='done'&&j.metrics)return j.metrics.functions+' functions · '+(j.metrics.compile_ok?'compiles':'compile error')+' · '+fmtT(j.elapsed);
+  if(j.status==='failed')return 'No usable output · '+fmtT(j.elapsed);if(j.status==='cancelled')return 'Stopped'+(j.result?' · best result kept':'');return 'Waiting · '+fmtB(j.size)}
+function renderQueue(){const q=$('#queue');if(!S.jobs.length){q.innerHTML='<div class="empty">No scripts yet.<br>Drop a file above to start.</div>';return}
+  q.innerHTML=S.jobs.slice().reverse().map(j=>{const pct=j.max_attempts?Math.min(100,(j.attempt-1)/j.max_attempts*100+8):5;
+  return `<div class="job ${j.id===sel?'sel':''}" onclick="pick(${j.id})"><div class="n" title="${esc(j.path)}">${esc(j.name)}</div><span class="pill s-${j.status}">${j.status}</span>
+  <div class="m">${esc(statusLine(j))}</div>${j.status==='running'?`<div class="bar ind"><i style="width:${pct}%"></i></div>`:''}</div>`}).join('')}
+function pick(id){sel=id;codeFor=null;renderAll();if($('#p-code').classList.contains('on'))loadCode();renderLog(true)}
+function metric(k,v,cls){return `<div class="card"><div class="k">${k}</div><div class="v ${cls||''}">${v}</div></div>`}
+function renderActs(){const j=job(),a=$('#acts');if(!j){a.innerHTML='';return}
+  let h='';if(j.status==='running'||j.status==='queued')h+=`<button class="btn sm danger" onclick="api('/api/stop',{id:${j.id}}).then(refresh)">■ Stop</button>`;
+  else h+=`<button class="btn sm" onclick="api('/api/retry',{id:${j.id}}).then(r=>{sel=r.id;refresh()})">↻ Run again</button>`;
+  if(j.result)h+=`<button class="btn sm pri" onclick="dl('result')">⬇ Download result</button><button class="btn sm" onclick="openFolder(${j.id})">Open folder</button>`;a.innerHTML=h}
+function renderOverview(){const p=$('#p-ov'),j=job();
+  if(!j){p.innerHTML=`<div class="welcome"><h2>Welcome 👋</h2>Drop an obfuscated Roblox script on the left. The engine detects the obfuscator, runs the script in a sandboxed Luau VM, lifts the virtualized bytecode back to Luau, and checks that the result compiles.
+  <div class="steps"><div><b>1 · Detect & trace</b>Luraph v15/v14, IronBrew or generic. Runs offline against a fake Roblox environment.</div><div><b>2 · Devirtualize</b>VM bytecode lifted to readable Luau: loops, ifs and functions rebuilt.</div><div><b>3 · Adapt</b>If something goes wrong, it retries with the fix that worked before and keeps the best result.</div></div>
+  <p class="hint" style="margin-top:18px">Results are saved to <b>${esc(S.settings.output_dir)}</b>: <code>name.deobf.luau</code> (result), <code>name.trace.luau</code> (behaviour trace) and <code>name.deobf-report.json</code>.</p></div>`;return}
+  const m=j.metrics||{};let h=`<div class="title"><h2>${esc(j.name)}</h2><span class="pill s-${j.status}" style="position:static">${j.status}</span><span class="mut">${esc(statusLine(j))}</span></div>`;
+  if(j.status==='running'){h+=`<div class="cards">${metric('Attempt',(j.attempt||1)+' / '+(j.max_attempts||'?'))}${metric('Phase','<span style="font-size:15px">'+esc(j.phase||'starting')+'</span>')}${metric('Elapsed',fmtT(j.elapsed))}</div>
+   <p class="hint">Current strategy: <b>${esc(j.label||'default')}</b>${j.best?'<br>Best so far: '+esc(j.best):''}</p>`}
+  if(j.metrics){h+=`<div class="cards">${metric('Functions',m.functions??'–')}${metric('Unlifted blocks',m.unlifted??'–',m.unlifted===0?'good':'badc')}
+   ${metric('Compiles',m.compile_ok?'Yes':'No',m.compile_ok?'good':'badc')}${metric('State machines',m.state_machines??'–',m.state_machines?'warnc':'good')}
+   ${metric('Exit selectors',m.exit_selectors??'–')}${metric('Lines',(m.lines??0).toLocaleString())}</div>
+   <p class="hint">Obfuscator: <b>${esc(m.obfuscator||'?')}</b> · best attempt #${m.n} (${esc(m.label)})${m.compile_ok?'':'<br><span class="badc">'+esc(m.compile)+'</span>'}${(m.symptoms||[]).length?'<br>Remaining issues: '+m.symptoms.map(s=>'<span class=tag>'+s+'</span>').join(''):''}</p>`}
+  if(j.summary&&j.status!=='running')h+=`<p class="hint">${esc(j.summary)}</p>`;
+  if(j.attempts&&j.attempts.length){h+=`<h3 style="margin:18px 0 8px;font-size:14px">Attempts</h3><table><tr><th>#</th><th>Strategy</th><th>Functions</th><th>Unlifted</th><th>Compiles</th><th>State m.</th><th>Issues</th><th>Time</th></tr>`+
+   j.attempts.map(a=>`<tr class="${m.n===a.n?'best':''}"><td>${a.n}${m.n===a.n?' ★':''}</td><td>${esc(a.label)}</td><td>${a.functions}</td><td>${a.unlifted??'–'}</td><td>${a.cancelled?'–':a.compile_ok?'✔':'✘'}</td><td>${a.state_machines}</td><td>${(a.symptoms||[]).map(s=>'<span class=tag>'+s+'</span>').join('')}</td><td>${fmtT(a.seconds)}</td></tr>`).join('')+'</table>'}
+  if(j.result)h+=`<div style="margin-top:16px;display:flex;gap:8px"><button class="btn pri" onclick="dl('result')">⬇ Result (.deobf.luau)</button><button class="btn" onclick="dl('trace')">Behaviour trace</button><button class="btn" onclick="dl('report')">Report JSON</button><button class="btn" onclick="tab('code')">View code</button></div>`;
+  p.innerHTML=h}
+function renderAll(){renderQueue();renderActs();renderOverview();const r=S.jobs.filter(j=>j.status==='running').length,q=S.jobs.filter(j=>j.status==='queued').length;
+  $('#foot2').textContent=r||q?`${r} running · ${q} queued`:'';$('#outdir').textContent='Output: '+(S.settings.output_dir||'');$('#modechip').textContent={auto:'Adaptive',single:'Single run',trace:'Trace only',dump:'Dump only',lift:'Lift from dump'}[S.settings.mode]||'Adaptive'}
+async function refresh(){try{S=await api('/api/state');$('#ver').textContent=' v'+S.version;$('#conn').textContent='Engine ready';$('#dot').style.background='var(--ok)';
+  if(sel==null&&S.jobs.length)sel=S.jobs[S.jobs.length-1].id;renderAll();await pullLog()}catch(e){$('#conn').textContent='Engine not responding';$('#dot').style.background='var(--bad)'}}
+async function pullLog(){if(!sel)return;const id=sel;const r=await api('/api/log?id='+id+'&offset='+(logOff[id]||0));if(r.lines&&r.lines.length){(logs[id]=logs[id]||[]).push(...r.lines);logOff[id]=r.offset;renderLog()}}
+function lineCls(l){return /^\[!\]|Traceback|Error/.test(l)?'l-err':/^\[\+\]/.test(l)?'l-ok':/^===/.test(l)?'l-hd':/^\$ /.test(l)?'l-cmd':/adapting/.test(l)?'l-ad':''}
+let logShown={};function renderLog(full){const el=$('#log'),L=logs[sel]||[];if(full||logShown.id!==sel){el.innerHTML='';logShown={id:sel,n:0}}
+  const pane=$('#p-log'),atEnd=pane.scrollHeight-pane.scrollTop-pane.clientHeight<60;let h='';for(let i=logShown.n;i<L.length;i++)h+=`<span class="${lineCls(L[i])}">${esc(L[i])}</span>\n`;
+  el.insertAdjacentHTML('beforeend',h);logShown.n=L.length;if(!L.length)el.textContent='No log yet.';if(atEnd||full)pane.scrollTop=pane.scrollHeight}
+const KW=new Set('and break do else elseif end false for function if in local nil not or repeat return then true until while continue'.split(' '));
+function hl(t){return t.replace(/(--\[(=*)\[[\s\S]*?\]\2\]|--[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\[(=*)\[[\s\S]*?\]\4\])|\b(0x[\da-fA-F]+|\d+\.?\d*(?:[eE][-+]?\d+)?)\b|\b([A-Za-z_]\w*)\b(?=\s*\()|\b([A-Za-z_]\w*)\b|([&<>])/g,
+  (m,c,_,s,__,n,f,w,x)=>c?`<span class=k4>${esc(c)}</span>`:s?`<span class=k2>${esc(s)}</span>`:n?`<span class=k5>${n}</span>`:f?(KW.has(f)?`<span class=k1>${f}</span>`:`<span class=k6>${f}</span>`):w?(KW.has(w)?`<span class=k1>${w}</span>`:w):esc(x))}
+async function loadCode(){const j=job();if(!j||!j.result){$('#src').textContent=j?'No result yet.':'';$('#gut').textContent='';return}if(codeFor===j.id)return;codeFor=j.id;
+  $('#src').textContent='Loading…';const r=await api('/api/preview?id='+j.id+'&limit=1500000');codeText=r.text||'';const lines=codeText.split('\n').length;
+  $('#gut').textContent=Array.from({length:lines},(_,i)=>i+1).join('\n');const cut=300000;$('#src').innerHTML=hl(codeText.slice(0,cut))+esc(codeText.slice(cut));
+  $('#findinfo').textContent=(r.truncated?'Preview shows the first 1.5 MB of '+fmtB(r.size)+' · ':'')+lines.toLocaleString()+' lines'}
+$('#find').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=$('#find').value;if(!q)return;window.find&&window.find(q,false,e.shiftKey,true)});
+function copyCode(){navigator.clipboard.writeText(codeText)}
+setInterval(refresh,1000);refresh();
+</script></body></html>

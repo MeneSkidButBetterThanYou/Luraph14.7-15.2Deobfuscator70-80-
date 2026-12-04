@@ -1,0 +1,6 @@
+{
+ "game": "Grand Piece Online",
+ "note": "The state of a loaded client as far as scripts ask for it before they start: LocalPlayer.Loaded, the inventoryVerified attribute, _G.loadingFinished, no intro screen.",
+ "cfg": ["nil_kids=Intro,Intro2"],
+ "prelude": "648454481.lua"
+}
