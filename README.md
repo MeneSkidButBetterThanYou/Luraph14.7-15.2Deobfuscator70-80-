@@ -34,8 +34,8 @@ run with `--any-version`).
 
 ## Quick start
 
-1. Grab **`Aether-Zero-App.zip`** from the [Releases](../../releases) page and unzip it.
-2. Run **`Aether-Zero-App.exe`**.
+1. Grab **`App.exe`** from the [Releases](../../releases) page and unzip it.
+2. Run **`App.exe`**.
 3. A window opens — drop a Luraph script on it (or **Browse** / **Paste**), pick **Everything**,
    and wait. Small scripts take seconds; a big hub can take minutes.
 4. Read, copy, or download the result when it's done.
