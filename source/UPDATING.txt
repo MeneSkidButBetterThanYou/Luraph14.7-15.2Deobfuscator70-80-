@@ -1,0 +1,8 @@
+How Deobfuscator.exe updates itself
+===================================
+1. Download a new luraph-project-roundNN.zip (it can stay in Downloads).
+2. Start Deobfuscator.exe. It finds the newest version in Downloads / Desktop /
+   next to the exe and installs it by itself. The version shows in the title bar.
+3. Something wrong with a new version?  deobf-cli.exe --rollback
+Rebuild the exe (packaging\build_exe.bat) only when you want a new bundled copy;
+normal updates never need a rebuild.

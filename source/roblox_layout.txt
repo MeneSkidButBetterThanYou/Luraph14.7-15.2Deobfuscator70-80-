@@ -1,0 +1,27 @@
+# Roblox environment layout, read once from a server Script in Studio
+# (version 0.746.0.7461269, Luau), 2026-11-07. pairs() order of every library
+# as a normal Script sees it, and member-error formats. Luraph 15.1 hashes
+# these names in pairs() order into its payload key (NOTES-15.1.md Round 27).
+lib utf8 offset,codepoint,nfdnormalize,char,codes,len,graphemes,nfcnormalize,charpattern
+lib math log,e,ldexp,deg,cosh,round,random,frexp,tanh,floor,max,sqrt,modf,huge,sqrt2,pow,isnan,acos,phi,tau,exp,pi,isfinite,tan,cos,isinf,atan,map,sign,ceil,clamp,noise,abs,nan,sinh,asin,min,randomseed,fmod,rad,atan2,log10,sin,lerp
+lib debug dumpheap,getmemorycategory,resetmemorycategory,setmemorycategory,dumpcodesize,profilebegin,loadmodule,profileend,info,tracerefs,dumprefs,traceback
+lib task defer,cancel,wait,desynchronize,synchronize,delay,spawn
+lib string split,match,gmatch,upper,gsub,format,lower,sub,pack,find,char,packsize,reverse,byte,unpack,rep,len
+lib table getn,foreachi,foreach,sort,unpack,freeze,clear,pack,move,insert,create,maxn,isfrozen,concat,clone,find,remove
+lib coroutine resume,finally,close,wrap,create,running,yield,status,isyieldable
+lib bit32 band,extract,byteswap,bor,bnot,countrz,bxor,arshift,rshift,rrotate,replace,lshift,lrotate,btest,countlz
+lib buffer readf64,readu32,tostring,readi8,readu16,copy,readu8,writebits,writei16,writeu16,fromstring,writef32,readi32,fill,writeu32,writeu8,create,writestring,writei8,readbits,readi16,writef64,len,writei32,readstring,readf32
+lib os clock,difftime,time,date
+lib vector clamp,ceil,floor,one,abs,zero,create,normalize,min,max,magnitude,cross,sign,angle,dot,lerp
+env _G,script,shared
+envmt locked
+absent Drawing
+# member errors: the member name is quoted for these datatypes only
+quoted UDim,Rect,Path2DControlPoint
+unquoted UDim2,Vector3,Vector2,CFrame,Color3,Random
+err Enum Foo is not a valid member of "Enum"
+err EnumItem Foo is not a valid member of "Enum.Font.Arial"
+err Instance Foo is not a valid member of Folder "Folder"
+err DataModel Foo is not a valid member of DataModel "Game"
+err RBXScriptSignal Foo is not a valid member of RBXScriptSignal
+err Instance.new Unable to create an Instance of type "NotAClass"
