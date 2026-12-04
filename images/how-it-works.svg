@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1310"/>
+      <stop offset="1" stop-color="#060b09"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3ddc84"/>
+      <stop offset="1" stop-color="#2bb673"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+
+  <!-- Title -->
+  <text x="60" y="66" fill="#eafff3" font-size="34" font-weight="700">Aether&#160;Zero &#8212; how it works</text>
+  <text x="60" y="100" fill="#7fe7ab" font-size="19" font-weight="600">A Luraph 14.7&#8211;15.2 deobfuscator. It runs <tspan fill="#eafff3">100% on your PC, offline.</tspan> It is not a RAT.</text>
+
+  <!-- Input -->
+  <g filter="url(#soft)">
+    <rect x="60" y="150" width="210" height="110" rx="14" fill="#101c17" stroke="#2bb673" stroke-width="1.5"/>
+  </g>
+  <text x="165" y="196" text-anchor="middle" fill="#eafff3" font-size="18" font-weight="700">Obfuscated</text>
+  <text x="165" y="222" text-anchor="middle" fill="#9fb8ac" font-size="15">Luraph script</text>
+  <text x="165" y="244" text-anchor="middle" fill="#6f8a7d" font-size="13" font-family="Consolas, monospace">input.lua</text>
+
+  <!-- arrow -->
+  <path d="M275 205 H330" stroke="#3ddc84" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+  <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#3ddc84"/></marker></defs>
+
+  <!-- Central engine panel -->
+  <g filter="url(#soft)">
+    <rect x="345" y="130" width="640" height="340" rx="18" fill="#0d1713" stroke="#1f3a2d" stroke-width="1.5"/>
+  </g>
+  <text x="665" y="166" text-anchor="middle" fill="#3ddc84" font-size="16" font-weight="700" letter-spacing="1">RUNS LOCALLY &#183; OFFLINE &#183; SANDBOXED</text>
+
+  <!-- Luau VM box -->
+  <rect x="375" y="188" width="580" height="150" rx="12" fill="#101c17" stroke="#2bb673" stroke-width="1.3"/>
+  <text x="395" y="216" fill="#eafff3" font-size="17" font-weight="700">Patched Luau VM</text>
+  <text x="395" y="238" fill="#9fb8ac" font-size="13.5">Open-source <tspan fill="#cfeadd" font-family="Consolas, monospace">luau-lang/luau</tspan> 0.739 + 2 tiny patches (buildable from source)</text>
+
+  <!-- fake roblox sandbox -->
+  <rect x="395" y="252" width="540" height="70" rx="10" fill="#16241d" stroke="#355f49" stroke-width="1"/>
+  <text x="414" y="278" fill="#7fe7ab" font-size="14" font-weight="700">Fake Roblox sandbox (envlog.luau)</text>
+  <text x="414" y="302" fill="#9fb8ac" font-size="13">The script thinks it is in Roblox &#8212; but every call is faked and logged.</text>
+
+  <!-- blocked network APIs -->
+  <text x="375" y="372" fill="#9fb8ac" font-size="13.5" font-weight="600">Network calls the script tries &#8212; all go nowhere:</text>
+  <g font-size="13" font-family="Consolas, monospace">
+    <g>
+      <rect x="375" y="386" width="132" height="56" rx="8" fill="#1a1210" stroke="#7a3b3b" stroke-width="1"/>
+      <text x="441" y="410" text-anchor="middle" fill="#ffb3b3" font-weight="700">HttpGet</text>
+      <text x="441" y="430" text-anchor="middle" fill="#e07a7a" font-size="11.5">&#8617; canned reply</text>
+    </g>
+    <g>
+      <rect x="517" y="386" width="132" height="56" rx="8" fill="#1a1210" stroke="#7a3b3b" stroke-width="1"/>
+      <text x="583" y="410" text-anchor="middle" fill="#ffb3b3" font-weight="700">HttpPost</text>
+      <text x="583" y="430" text-anchor="middle" fill="#e07a7a" font-size="11.5">&#8617; blocked</text>
+    </g>
+    <g>
+      <rect x="659" y="386" width="132" height="56" rx="8" fill="#1a1210" stroke="#7a3b3b" stroke-width="1"/>
+      <text x="725" y="410" text-anchor="middle" fill="#ffb3b3" font-weight="700">WebSocket</text>
+      <text x="725" y="430" text-anchor="middle" fill="#e07a7a" font-size="11.5">&#8617; blocked</text>
+    </g>
+    <g>
+      <rect x="801" y="386" width="134" height="56" rx="8" fill="#1a1210" stroke="#7a3b3b" stroke-width="1"/>
+      <text x="868" y="410" text-anchor="middle" fill="#ffb3b3" font-weight="700">request()</text>
+      <text x="868" y="430" text-anchor="middle" fill="#e07a7a" font-size="11.5">&#8617; blocked</text>
+    </g>
+  </g>
+
+  <!-- arrow out -->
+  <path d="M985 300 H1040" stroke="#3ddc84" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+
+  <!-- Output -->
+  <g filter="url(#soft)">
+    <rect x="1045" y="245" width="110" height="110" rx="14" fill="#101c17" stroke="#3ddc84" stroke-width="1.8"/>
+  </g>
+  <text x="1100" y="290" text-anchor="middle" fill="#eafff3" font-size="16" font-weight="700">Readable</text>
+  <text x="1100" y="312" text-anchor="middle" fill="#9fb8ac" font-size="14">Luau</text>
+  <text x="1100" y="333" text-anchor="middle" fill="#6f8a7d" font-size="12" font-family="Consolas, monospace">out.luau</text>
+
+  <!-- what it does NOT do -->
+  <g filter="url(#soft)">
+    <rect x="60" y="510" width="1080" height="110" rx="16" fill="#0d1713" stroke="#1f3a2d" stroke-width="1.5"/>
+  </g>
+  <text x="84" y="548" fill="#3ddc84" font-size="17" font-weight="700">What it does NOT do</text>
+  <g font-size="14.5" fill="#cfeadd">
+    <text x="84" y="582">&#10003;  No outbound connections when lifting</text>
+    <text x="410" y="582">&#10003;  No telemetry / phone-home</text>
+    <text x="700" y="582">&#10003;  No registry / startup persistence</text>
+    <text x="84" y="606">&#10003;  Does not read your personal files</text>
+    <text x="410" y="606">&#10003;  UI is on 127.0.0.1 only</text>
+    <text x="700" y="606">&#10003;  Source is open &#8212; read every line</text>
+  </g>
+
+  <!-- footnote -->
+  <text x="60" y="668" fill="#9fb8ac" font-size="13.5" font-weight="600">Why antivirus may warn:</text>
+  <text x="60" y="690" fill="#7a8b82" font-size="13">The .exe is unsigned and PyInstaller-packed (Python + a bundled interpreter). Heuristic AV flags that packaging shape as a false positive &#8212; it is</text>
+  <text x="60" y="710" fill="#7a8b82" font-size="13">not detection of real malware. Verify it yourself: scan on VirusTotal, run it with no internet, or watch it with Wireshark &#8212; nothing leaves your PC.</text>
+
+  <text x="1140" y="738" text-anchor="end" fill="#2bb673" font-size="12.5" font-family="Consolas, monospace">@unique.bobo &#183; discord.gg/jNwmQKfzPT</text>
+</svg>
